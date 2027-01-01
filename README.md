@@ -1,6 +1,15 @@
 # Mittu S Samuel | Personal Portfolio
 
-This is a local full-stack portfolio for the Thiranex internship. Express serves a responsive HTML, CSS and vanilla JavaScript site. The project cards come from PostgreSQL on Neon. No build step or local PostgreSQL installation is required.
+This is a full-stack portfolio for the Thiranex internship. Express serves a responsive HTML, CSS and vanilla JavaScript site. The project cards come from PostgreSQL on Neon. No build step or local PostgreSQL installation is required.
+
+## Live projects
+
+| Project | Repository | Live demo |
+| --- | --- | --- |
+| Personal Portfolio | [GitHub](https://github.com/mittussamuelprof/thiranex-personal-portfolio) | [Website](https://mittu-thiranex-portfolio.vercel.app/) |
+| Focusboard – Task Manager | [GitHub](https://github.com/mittussamuelprof/thiranex-task-manager) | [Website](https://mittu-thiranex-focusboard.vercel.app/) |
+| Circuit – E-commerce Store | [GitHub](https://github.com/mittussamuelprof/thiranex-ecommerce-store) | [Website](https://mittu-thiranex-circuit.vercel.app/) |
+| Fieldnotes – Blog Platform | [GitHub](https://github.com/mittussamuelprof/thiranex-blog-platform) | [Website](https://mittu-thiranex-folio.vercel.app/) |
 
 ## Run locally
 
@@ -33,7 +42,7 @@ After a future deployment, check the homepage, stylesheet, illustration and both
 
 `src/setup.js` checks the active database on the same connection used for the transaction. It runs `sql/schema.sql` followed by `sql/seed.sql` and rolls back on failure. Both files also guard against a different database name. The schema creates `public.projects` only if absent. The seed skips duplicate titles and never updates or deletes existing records.
 
-The portfolio is **In progress**. The other three entries are **Planned**. Their descriptions and technology lists describe proposed work. GitHub and demo URLs are null until real links are available.
+All four internship applications have been implemented and deployed. The live portfolio reads project statuses, descriptions, and GitHub and demonstration URLs from PostgreSQL. The seed file remains a safe initial dataset for a fresh database; the deployed database contains the completed project records.
 
 To change existing content, edit the relevant row in Neon's table editor. Use a unique title, a description, a PostgreSQL text array for technologies and a status of `Planned`, `In progress` or `Completed`. Only select the last status after finishing the project. Use public HTTPS URLs or leave the optional fields null. Refresh the page to see changes. Editing the seed file alone will not change rows already inserted.
 
@@ -58,3 +67,7 @@ Invoke-RestMethod http://127.0.0.1:3001/api/projects | Select-Object title, stat
 ```
 
 If health fails, check network access and the Neon project, database and environment settings. Restart after changing `.env`. If health succeeds but projects fail, verify the schema and read permissions. A sleeping Neon instance may take a few seconds to respond.
+
+## Attribution
+
+Developed with OpenAI Codex assistance for implementation, documentation and testing. Review the code and follow the internship's disclosure and submission requirements.
