@@ -1,0 +1,135 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --bg: #090e15;
+  --line: #22303c;
+  --accent: #59efd0;
+  --muted: #a6b3c4;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #f3f7fc;
+  font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(1140px, 88%); margin: auto }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer }
+a, button, article { transition: color .2s, background-color .2s, transform .2s, border-color .2s }
+a:hover, .brand span, h1 span, nav [aria-current] { color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
+.skip { position: fixed; top: -80px; z-index: 10; background: var(--bg); padding: 8px }
+.skip:focus { top: 10px }
+.symbols, #toggle { display: none }
+a:not(.brand) svg, .skills svg {
+  width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: #090e15ef; backdrop-filter: blur(16px);
+  border-bottom: 1px solid #1a2530;
+}
+.bar, nav, .brand, .actions, .button, .contact, footer, #contact, .skills, .skills div, .links {
+  display: flex; align-items: center;
+}
+.bar, footer, #contact { justify-content: space-between }
+.bar { height: 80px }
+.brand { font-size: 23px; font-weight: 700; letter-spacing: -.8px }
+.brand svg { color: var(--accent); margin-right: 8px }
+nav { gap: clamp(22px, 3.2vw, 48px); color: #bcc6d3; font-weight: 500; font-size: 15px }
+.contact { border: 1px solid #41786f; color: var(--accent); border-radius: 9px; padding: 8px 18px; gap: 9px }
+.contact:hover { background: #123432 }
+nav a.contact svg, a.button .small { width: 15px; height: 15px }
+.hero {
+  display: grid; grid-template-columns: 55% 45%; align-items: center;
+  min-height: clamp(510px, 43vw, 610px);
+  padding: 48px 0;
+}
+.intro { animation: arrive .65s ease-out; z-index: 1 }
+@keyframes arrive { from { transform: translateY(10px); opacity: .2 } }
+.art { position: relative; display: grid; place-items: center }
+.art::before {
+  content: ""; position: absolute; inset: -10% -9%;
+  background: linear-gradient(#30595740 1px, transparent 1px) center / 42px 42px,
+              linear-gradient(90deg, #30595740 1px, transparent 1px) center / 42px 42px,
+              radial-gradient(ellipse, #0b504b80, transparent 70%);
+  mask-image: radial-gradient(ellipse, black 32%, transparent 72%);
+}
+.art img { position: relative; width: 100%; height: auto; animation: float 7s ease-in-out infinite }
+@keyframes float { 50% { transform: translateY(-8px) } }
+p, h1, h2, h3 { margin: 0 }
+p { color: var(--muted) }
+.label {
+  color: var(--accent); font: 600 13px/1.5 Consolas, monospace;
+  text-transform: uppercase; letter-spacing: .12em;
+}
+.greeting { display: flex; gap: 14px; align-items: center; font-size: 15px }
+.greeting::before { content: ""; width: 38px; height: 2px; background: currentColor }
+h1 { font-size: clamp(42px, 5.95vw, 78px); letter-spacing: -.065em; line-height: 1.14; margin: 15px 0 22px }
+.summary { font-size: clamp(18px, 1.6vw, 22px); max-width: 510px; line-height: 1.6 }
+strong { color: #e1e8f2; font-weight: 500 }
+.actions { gap: 14px; margin-top: 36px; flex-wrap: wrap }
+.button {
+  border: 1px solid #354351; border-radius: 10px; gap: 10px; justify-content: center;
+  padding: 13px 22px; font-weight: 600; font-size: 15px;
+}
+.button:hover { transform: translateY(-3px); border-color: var(--accent) }
+.primary { background: var(--accent); border-color: var(--accent); color: #07221f }
+.primary:hover { color: #07221f; background: #96ffe5 }
+.details, #projects, #contact { padding: 68px 0; border-top: 1px solid var(--line) }
+.details, #results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9% }
+h2 { font-size: clamp(32px, 3vw, 42px); letter-spacing: -.045em; margin: 10px 0 22px; line-height: 1.22 }
+.details p:not(.label) { font-size: 17px; line-height: 1.8 }
+.skills { gap: 16px }
+.skills div, article {
+  border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(120deg, #111c26, #0e151e);
+}
+.skills div { flex: 1; padding: 24px; gap: 16px; font-size: 20px; font-weight: 600 }
+.skills svg { width: 33px; height: 33px; color: var(--accent); stroke-width: 1.7 }
+#results { gap: 20px; color: var(--muted) }
+#results button, .links a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
+article { padding: 30px; overflow-wrap: anywhere }
+article:hover { border-color: #38746b; transform: translateY(-3px) }
+h3 { font-size: 24px; letter-spacing: -.03em; color: #f3f7fc; margin: 14px 0 10px }
+.status { font: 14px Consolas, monospace }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: currentColor }
+.active { color: var(--accent) }
+.tags, .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px }
+.tags span { font: 13px Consolas, monospace; background: #1b2935; color: #c6d3e0; padding: 6px 10px; border-radius: 6px }
+.links { gap: 24px }
+#contact h2 { margin-bottom: 0 }
+footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 14px }
+@media (max-width: 950px) {
+  .skills div { padding: 18px 12px; gap: 10px }
+  .details { gap: 5% }
+}
+@media (max-width: 760px) {
+  .bar { height: 66px }
+  #toggle { display: grid; gap: 6px; padding: 14px 6px }
+  #toggle span { width: 24px; height: 2px; background: currentColor }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: #0c141f; padding: 20px 6%; border-bottom: 1px solid var(--line) }
+  #toggle[aria-expanded=true] + nav { display: flex; flex-direction: column; align-items: stretch; gap: 14px }
+  .contact { align-self: flex-start }
+  .hero, .details, #results { grid-template-columns: minmax(0,1fr) }
+  .hero { padding: 60px 0 22px; gap: 24px }
+  h1 { font-size: clamp(33px, 10.35vw, 62px) }
+  .art { width: min(92%,370px); margin: auto }
+  .art::before { inset: -5% }
+  .actions { margin-top: 26px; gap: 10px }
+  .button { font-size: 14px; padding: 12px 15px; gap: 7px }
+  .details, #projects, #contact { padding: 44px 0; gap: 44px }
+  #contact { flex-direction: column; align-items: flex-start; gap: 24px }
+  .skills div { justify-content: center }
+  article { padding: 22px }
+}
+@media (max-width: 370px) {
+  .actions .button { width: 100% }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { animation: none !important; transition: none !important }
+}

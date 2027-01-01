@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mittu S Samuel | Portfolio</title>
+  <meta name="description" content="Mittu S Samuel, second-year B.E. Computer Science and Engineering student. Skills, projects and LeetCode profile.">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="leet" viewBox="0 0 24 24"><path d="M15 2 4 13q-2 2 0 4l4 4q2 2 5 0l3-3M8 9q3-3 6-1l3 3m-6 4h10"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Mittu S Samuel home">
+        <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" d="M1 29 8 5h5l6 12L30 5h6l-7 24h-6l4-14-10 11-6-12-4 15Z"/></svg>
+        Mittu<span>.</span>
+      </a>
+      <button id="toggle" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a class="contact" href="#contact">Contact <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" id="home">
+      <div class="intro">
+        <p class="label greeting">Hello, I'm</p>
+        <h1>Mittu S Samuel<span>.</span></h1>
+        <p class="summary">Second-year B.E. student in <strong>Computer Science and Engineering</strong> working with Java and SQL.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a class="button" data-leetcode href="https://leetcode.com/u/MITTU_SAM/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#leet"/></svg>LeetCode <svg class="small" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="art"><img src="/stack.svg" alt="" width="550" height="470"></div>
+    </section>
+    <div class="details">
+      <section id="about">
+        <p class="label">01 / Profile</p>
+        <h2>About me</h2>
+        <p>I'm Mittu, a second-year B.E. Computer Science and Engineering student. My current project is this portfolio. It brings together a web interface, a Node.js backend and a PostgreSQL database.</p>
+      </section>
+      <section id="skills">
+        <p class="label">02 / Toolkit</p>
+        <h2>Technical skills</h2>
+        <div class="skills">
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h18v5a9 9 0 0 1-18 0Zm18 1h2a4 4 0 0 1 0 8h-3M5 29h20M10 9c-4-4 4-4 0-8m7 8c-4-4 4-4 0-8"/></svg>Java</div>
+          <div><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v18c0 5 22 5 22 0V7M5 16c0 5 22 5 22 0"/></svg>SQL</div>
+        </div>
+      </section>
+    </div>
+    <section id="projects">
+      <p class="label">03 / Work</p>
+      <h2>Projects</h2>
+      <div id="results" aria-live="polite">Loading projects…</div>
+    </section>
+    <section id="contact">
+      <div><p class="label">04 / Contact</p><h2>Find me online</h2></div>
+      <a class="button primary" id="profile" target="_blank" rel="noopener noreferrer">LeetCode profile <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">Mittu S Samuel<a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
